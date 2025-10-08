@@ -1,1 +1,1 @@
-# Test repo to see if PSRule can run
+# Test README rule
