@@ -10,7 +10,9 @@
 
 name: Analyze repository
 
-# Run for main or PRs against main
+# Run for main or PRs against main, the engine
+# Connects your repo to PSRule by calling GitHub Action
+# Tells GitHub when to run(on:)
 on:
   push:
     branches:
@@ -19,6 +21,8 @@ on:
     branches:
     - main
 
+
+# TElls. GitHub what to do (jojbs:) 
 jobs:
   analyze:
     name: Analyze repository
