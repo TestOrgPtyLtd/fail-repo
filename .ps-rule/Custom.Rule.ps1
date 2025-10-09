@@ -1,7 +1,7 @@
 # Custom test rule to test PSRule integration
 
 # Synopsis: Testing custom rule to check README.md file present
-Rule 'GitHubRepo.CustomReadme' -Type 'api.github.com/workflows' { 
+Rule 'Repo.CustomReadme' { 
     $readMePath = Join-Path $PWD 'README.md'
     if (Test-Path -Path $readMePath) { # pre-condition, uses Test-Path to see if README.md exists in root folder
         Pass "README.md found"
@@ -11,6 +11,11 @@ Rule 'GitHubRepo.CustomReadme' -Type 'api.github.com/workflows' {
 }
 
 # Synopsis: Image files are not permitted.
-Rule 'GitHubRepo.CustomFileType' -Type 'System.IO.FileInfo' {
-    $Assert.NotIn($TargetObject, 'Extension', @('.jpg', '.png'))
+Rule 'GitHubRepo.CustomFileType' {
+    $images = Get-ChildItem -Path $PWD -Recurse -Include *.jpg, *.png
+    if ($images.Count -gt 0) {
+        Fail "Image files are not permitted"
+    } else {
+        Pass "No image files found"
+    }
 }
