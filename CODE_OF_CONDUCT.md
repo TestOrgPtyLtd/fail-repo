@@ -1,1 +1,3 @@
-# Some code of conduct
+# Code of conduct
+
+Some code of conduct.
