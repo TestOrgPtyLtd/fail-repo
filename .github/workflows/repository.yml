@@ -22,7 +22,7 @@ on:
     - main
 
 
-# TElls. GitHub what to do (jojbs:) 
+# Tells GitHub what to do jobs to run 
 jobs:
   analyze:
     name: Analyze repository
@@ -36,7 +36,7 @@ jobs:
       uses: Microsoft/ps-rule@v2.8.1
       with:
         modules: 'PSRule.Rules.GitHub'  # To automate checks by integrating PSRule into GitHub actions workflow
-        inputType: repository
+        inputPath: '.'
         source: .ps-rule
         outputFormat: Markdown
 

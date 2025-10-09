@@ -1,7 +1,7 @@
 # Custom test rule to test PSRule integration
 
 # Synopsis: Testing custom rule to check README.md file present
-Rule 'GitHuRepo.MustHaveReadme' -Type 'api.github.com/workflows' { 
+Rule 'GitHubRepo.CustomReadme' -Type 'api.github.com/workflows' { 
     $readMePath = Join-Path $PWD 'README.md'
     if (Test-Path -Path $readMePath) { # pre-condition, uses Test-Path to see if README.md exists in root folder
         Pass "README.md found"
@@ -11,6 +11,6 @@ Rule 'GitHuRepo.MustHaveReadme' -Type 'api.github.com/workflows' {
 }
 
 # Synopsis: Image files are not permitted.
-Rule 'PS.FileType' -Type 'System.IO.FileInfo' {
+Rule 'GitHubRepo.CustomFileType' -Type 'System.IO.FileInfo' {
     $Assert.NotIn($TargetObject, 'Extension', @('.jpg', '.png'))
 }
