@@ -2,6 +2,7 @@
 
 # Synopsis: Testing custom rule to check README.md file present
 Rule 'Repo.CustomReadme' -Type 'PSRule.Data.RepositoryInfo' {
+    Write-Host "Analyzing repo at: $($TargetObject.SourcePath)"
     # add -Type so this file doesn't become a target for PSRule analysis
     # Use SourcePath from the target repo object to build a reliable absolute path
     $readMePath = Join-Path $TargetObject.SourcePath 'README.md'
