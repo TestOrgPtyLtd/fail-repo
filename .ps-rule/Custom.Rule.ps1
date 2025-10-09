@@ -1,7 +1,7 @@
 # Custom test rule to test PSRule integration
 
 # Synopsis: Testing custom rule to check README.md file present
-Rule 'Repo.HasReadme' -Type 'PSRule.Data.RepositoryInfo' {
+Rule 'Repo.HasReadme' {
     if (Test-Path -Path 'README.md') { 
         Pass "PASS: README.md found"
     }
