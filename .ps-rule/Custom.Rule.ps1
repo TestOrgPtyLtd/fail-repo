@@ -2,11 +2,8 @@
 
 # Synopsis: Testing custom rule to check README.md file present
 Rule 'Repo.CustomReadme' -Type 'PSRule.Data.RepositoryInfo' {
-    Write-Host "Analyzing repo at: $($TargetObject.SourcePath)"
-    # add -Type so this file doesn't become a target for PSRule analysis
-    # Use SourcePath from the target repo object to build a reliable absolute path
-    $readMePath = Join-Path $TargetObject.SourcePath 'README.md'
-    if (Test-Path -Path $readMePath) { #the rule/condition/check
+    $readMePath = Join-Path $PWD 'README.md'
+    if (Test-Path $readMePath) { 
         Pass "PASS: README.md found"
     }
     else {
