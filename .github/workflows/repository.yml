@@ -36,7 +36,8 @@ jobs:
       uses: microsoft/ps-rule@v2.9.0
       with:
         modules: 'PSRule.Rules.GitHub'  # To automate checks by integrating PSRule into GitHub actions workflow
-        inputType: repository # path, none
+        #inputType: repository # path, none
+        inputType: .
         source: .ps-rule
         outputFormat: Markdown
         
