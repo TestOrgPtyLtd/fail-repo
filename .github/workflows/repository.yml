@@ -35,12 +35,11 @@ jobs:
     - name: Run PSRule analysis
       uses: microsoft/ps-rule@v2.9.0
       with:
-        modules: 'PSRule.Rules.GitHub'  # To automate checks by integrating PSRule into GitHub actions workflow
+        # modules: 'PSRule.Rules.GitHub'  # To automate checks by integrating PSRule into GitHub actions workflow
         #inputType: repository # For a github repo
         inputType: inputPath  # for an individual file
         inputPath: .
         source: .ps-rule
         outputFormat: Markdown
-        option: verbose
         
 
