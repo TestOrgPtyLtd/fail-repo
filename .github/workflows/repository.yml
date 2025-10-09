@@ -41,5 +41,7 @@ jobs:
         inputPath: .
         source: .ps-rule
         outputFormat: Markdown
+      env:
+        PSRULE_VERBOSE: true
         
 
