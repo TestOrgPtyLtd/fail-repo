@@ -37,7 +37,7 @@ jobs:
       with:
         modules: 'PSRule.Rules.GitHub'  # To automate checks by integrating PSRule into GitHub actions workflow
         #inputType: repository # path, none
-        inputType: .
+        inputType: '.'
         source: .ps-rule
         outputFormat: Markdown
         
