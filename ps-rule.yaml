@@ -31,7 +31,7 @@ input:
 
 include:
   path: []
-  local: true
+
 
 output:
   culture:
