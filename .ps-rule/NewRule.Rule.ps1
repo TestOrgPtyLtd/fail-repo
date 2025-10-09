@@ -7,5 +7,9 @@ Rule 'GitHuRepo.MustHaveReadme' -Type 'api.github.com/workflows' {
     } else {
         Fail "README.md file is missing"
     }
+}
 
+# Synopsis: Image files are not permitted.
+Rule 'PS.FileType' -Type 'System.IO.FileInfo' {
+    $Assert.NotIn($TargetObject, 'Extension', @('.jpg', '.png'))
 }
