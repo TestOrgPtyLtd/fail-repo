@@ -10,7 +10,6 @@
 
 name: Analyze repository
 
-# Run for main or PRs against main, the engine
 # Connects your repo to PSRule by calling GitHub Action
 # Tells GitHub when to run(on:)
 on:
@@ -35,10 +34,10 @@ jobs:
     - name: Run PSRule analysis
       uses: microsoft/ps-rule@v2.9.0
       with:
-        # modules: 'PSRule.Rules.GitHub'  # To automate checks by integrating PSRule into GitHub actions workflow
-        #inputType: repository # For a github repo
-        inputType: inputPath  # for an individual file
-        inputPath: .
+        modules: PSRule.Rules.GitHub  # To automate checks by integrating PSRule into GitHub actions workflow
+        inputType: repository # For a github repo
+        #inputType: inputPath  # for an individual file
+        #inputPath: .
         source: .ps-rule
         outputFormat: Markdown
       env:
