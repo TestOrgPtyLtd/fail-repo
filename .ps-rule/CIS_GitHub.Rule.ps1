@@ -1,5 +1,6 @@
 # Test PSRule integration
 
+<# 
 # Synopsis: Checks if the default branch appears to be configured and protected.
 Rule 'CIS.Branch.DefaultSetProtected' {
     $configPath = '.github/branch_protection.yaml'
@@ -16,4 +17,6 @@ Rule 'CIS.Branch.DefaultSetProtected' {
         $Assert.True($isProtected, "Branch protecttion should be enabled in configuration.")
     }
   
-    }
+}
+#>
+

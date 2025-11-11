@@ -1,0 +1,15 @@
+# Synopsis: Image files are not permitted.
+
+apiVersion: github.com/microsoft/PSRule/v1
+kind: Rule
+metadata:
+  name: Yaml.ImageFileType
+spec:
+  type:
+    - System.IO.FileType 
+  condition:
+    field: Extension
+    notIn:
+      - .jpg
+      - .png
+    
